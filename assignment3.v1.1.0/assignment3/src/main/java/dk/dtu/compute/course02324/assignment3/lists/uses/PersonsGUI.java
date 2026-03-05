@@ -122,6 +122,23 @@ public class PersonsGUI extends GridPane {
                     update();
                 });
 
+        // Button timepass. This buttin, increases the age of a person with 1 year
+        // If a person is older than 30, the persons weight will be increased wit 8%
+        // Also if a person, is older than 99, it dies....
+
+        Button timeButton=new Button("Pass-time");
+        timeButton.setOnAction(
+                e->{
+                List<Person> tmp=persons.stream().map(p -> new Person(p.getName(), p.getAge() > 30 ? p.getWeight() * 1.08: p.getWeight(),
+                                p.getAge() + 1))
+                        .filter(p -> p.getAge() < 99)
+                        .toList();
+                    persons.clear();
+                    persons.addAll(tmp);
+                    update();
+                }
+        );
+
         // Button for clearing the exception text area
         Button clearExceptionButton = new Button("Clear exception box");
         clearExceptionButton.setOnAction(
@@ -153,7 +170,7 @@ public class PersonsGUI extends GridPane {
         // combines the above elements into vertically arranged boxes
         // which are then added to the left column of the grid pane
         VBox actionBox = new VBox(personTextInfo, personInfo, addButton, addAdIndexBox,
-                clearButton, clearExceptionButton, averageWeightLabel, mostNameLable);
+                clearButton, clearExceptionButton, averageWeightLabel, mostNameLable, timeButton);
         actionBox.setSpacing(10.0);
         this.add(actionBox, 0, 0);
 
