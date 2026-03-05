@@ -1,0 +1,19 @@
+3a:
+We had to implement a generic list with methods such as add, get, and remove. Each method was required to handle its own exceptions appropriately.
+
+3b:
+Here, we had to handle sorting the list and implementing a sorted list. First, we implemented bubble sort, which involves comparing two items to determine which is greater. After completing the bubble sort, we integrated it into the ArrayList within the sort method.
+
+One of the final tasks was to implement a sorted list whihc is a list that remains sorted at all times. For this, we created a helper function that finds the index where a new element should be inserted by comparing it with existing elements to determine its correct position. Once the index was found, we used one of our add methods from 3a to insert the element at the right index in the list.
+
+3c:
+We first started by implementing all the basic functionality, such as adding all the buttons and ensuring they worked correctly while handling any exceptions.
+
+Next, we decided to add two labels to handle the mean of the weight and the most frequently occurring name. For the mean of the weight, we made the label a global variable since it needed to be updated in the update method and used other places. To calculate the mean, we created a variable to keep track of the total weight and then divided it by the size of the list.
+
+
+For the most frequently occurring name, we also made the label a global variable because it needed to be updated as well and used other places. To find the most common name, we created a hash map to track all the names and the number of times they occurred in the list, incrementing the value by 1 each time we encountered the same name.
+
+The last thing we focused on was the design aspect, making the GUI look better.
+
+For extra functionality, we decided to display exception messages in an exception text box within the GUI, similar to what we did in Assignment 2. This was achieved by copying the relevant code from Assignment 2 and modifying it slightly to work with this program. Another enhancement was disabling the "Sort" and "Add at Index" buttons when the sorted array implementation is chosen, as these buttons are not needed for that implementation.
