@@ -133,6 +133,8 @@ public class PersonsGUI extends GridPane {
                                 p.getAge() + 1))
                         .filter(p -> p.getAge() < 99)
                         .toList();
+                //what we did here, is that we clear persons,
+                //so that we can add our new informations
                     persons.clear();
                     persons.addAll(tmp);
                     update();
