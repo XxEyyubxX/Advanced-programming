@@ -11,7 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
-
+import java.util.stream.Collectors;
 
 /**
  * A GUI element that is allows the user to interact and
@@ -253,8 +253,6 @@ public class PersonsGUI extends GridPane {
         }
 
 
-        // creating a hashmap
-        Map<String, Integer> nameCounts = new HashMap<>();
 
 
         // adds all persons to the list in the personsPane (with
@@ -263,30 +261,34 @@ public class PersonsGUI extends GridPane {
         double averageWeight = 0;
         double totalWeight = 0;
 
-        for (int i=0; i < persons.size(); i++) {
-            Person person = persons.get(i);
-
-            // Here we make sure that the list is not empty
-            // If the list is empty the system will crash
-            if(persons.isEmpty()){
-                averageWeight=0;
-            }else{
+        // Here we make sure that the list is not empty
+        // If the list is empty the system will crash
+        if(persons.isEmpty()){
+            averageWeight=0;
+        }else{
             // calculates the total weight of all the persons in the list
             totalWeight=persons.stream().map(p->p.getWeight())
                     .reduce((before, after) -> before + after)
                     .get();
-
-
-            }
             averageWeight=totalWeight / persons.size();
-            //Here were gonna initialize and find the minimum weight
-            //Using the lambda function
 
-            // Adds the name to the hash map, if the name is new, it initializes the count to 1;
-            // if it already exists, it increments the current count by 1.
-            nameCounts.put(person.getName(), nameCounts.getOrDefault(person.getName(), 0) + 1);
+        }
+
+        //Method with lambda function, that makes it so we count how many times, a name occurs
+        //we use Long instead of int, because the collector method only uses Long
+        Map<String, Long> namecounts =
+                persons.stream().
+                        collect(Collectors.groupingBy(Person::getName, Collectors.counting()));
+
+        String mostFrequent=namecounts.entrySet().
+                stream()
+                .max(Map.Entry.comparingByValue())
+                .map(Map.Entry::getKey)
+                .orElse("-");
 
 
+        for (int i=0; i < persons.size(); i++) {
+            Person person = persons.get(i);
             Label personLabel = new Label(i + ": " + person.toString());
             Button deleteButton = new Button("Delete");
             deleteButton.setOnAction(
@@ -310,23 +312,9 @@ public class PersonsGUI extends GridPane {
         // text that is dispalyed
         averageWeightLabel.setText(String.format("Average weight: \n %.2f kg", averageWeight));
 
-
-        // A placeholde for when the list is empty
-        String mostFrequent = "-";
-        int maxCount = 0; // keeps the count
-
-        // Iterate through the hash map to identify the name with the highest occurrence count
-        for (Map.Entry<String, Integer> entry : nameCounts.entrySet()) {
-            // If the current name's count exceeds the highest count found so far, update it
-            if (entry.getValue() > maxCount) {
-                maxCount = entry.getValue();
-                mostFrequent = entry.getKey();
-            }
-        }
-
         // text that is displayed
         mostNameLable.setText("Most occurring name: \n" +
-                 maxCount + " x " + mostFrequent);
+                  " x " + mostFrequent);
 
     }
 }
